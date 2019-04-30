@@ -2,7 +2,7 @@
 
 Android toast are a very simple way to show alerts to the user. The full dock of the native toast is on the [Oficial Doc](https://developer.android.com/guide/topics/ui/notifiers/toasts).
 
-![Toast Image Example](https://developer.android.com/images/toast.png)
+![Toast Image Example](https://raw.githubusercontent.com/MatheusAlvesA/react-native-androide/master/Docs/imgs/toast.png)
 
 ## How to use
 
