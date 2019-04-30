@@ -1,1 +1,7 @@
-Welcome to the react-native-android wiki!
+# The Library
+
+This library is dedicated to facilitate the lives of the react android developers. With this library you will be closer of the Android Native API. You can show Toast; get status infos, like battery charge and a lot of others features.
+
+The library is in constant development, so, go to the [Issues](https://github.com/MatheusAlvesA/react-native-android/issues) if you see a bug or have a amazing idea to share.
+
+On the side menu, you can check the Docs of the features implemented until now.
