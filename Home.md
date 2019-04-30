@@ -5,3 +5,8 @@ This library is dedicated to facilitate the lives of the react android developer
 The library is in constant development, so, go to the [Issues](https://github.com/MatheusAlvesA/react-native-android/issues) if you see a bug or have a amazing idea to share.
 
 On the side menu, you can check the Docs of the features implemented until now.
+
+**List of Features:**
+> Click on the feature name to see how to use.
+
+* [Toast](https://github.com/MatheusAlvesA/react-native-androide/wiki/Toast) - A simple and native way to show alerts to Android users.
