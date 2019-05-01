@@ -1,3 +1,47 @@
 # Device Infos
 
 This module is designated to provide information about device status, like battery and Connection status.
+
+## How to use
+
+You will need to import the module from the library.
+
+```javascript
+import { AndroidSystemStatus} from 'react-native-androide'
+```
+
+**Note:** All the functions of this module are async and return [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). So you can use await to see de results or use _.then()_.
+
+## Battery
+
+You can see how much charge the battery have:
+
+```javascript
+let level = await AndroidSystemStatus.getBatteryLevel();
+// OR
+let level = 0;
+AndroidSystemStatus.getBatteryLevel().then(result => level = result);
+```
+On both situations the var _level_ receives a int value on range 0 to 100 that represent how much the battery is charged in percent.
+
+Get if battery is charging or not:
+
+```javascript
+if(await AndroidSystemStatus.batteryIsCharging()) {
+  alert('Battery is charging right now');
+} else {
+  alert('Battery is not charging :(');
+}
+
+// OR
+
+AndroidSystemStatus.batteryIsCharging().then(result => {
+  if(result) {
+    alert('Battery is charging right now');
+  } else {
+    alert('Battery is not charging :(');
+  }
+});
+```
+
+When resolved, the promise give you a boolean result that represents if the battery is charging.
