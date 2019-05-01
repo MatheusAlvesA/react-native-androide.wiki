@@ -44,4 +44,4 @@ AndroidSystemStatus.batteryIsCharging().then(result => {
 });
 ```
 
-When resolved, the promise give you a boolean result that represents if the battery is charging.
+When resolved, the promise give you a boolean that represents if the battery is charging.
