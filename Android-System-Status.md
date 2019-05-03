@@ -2,6 +2,8 @@
 
 This module is designated to provide information about device status, like battery and Connection status.
 
+> if you need information that is not present here try: [This Module](https://github.com/react-native-community/react-native-device-info)
+
 ## How to use
 
 You will need to import the module from the library.
