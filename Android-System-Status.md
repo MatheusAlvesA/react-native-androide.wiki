@@ -23,7 +23,33 @@ Some informations about the Android system is fixed, or at least does not change
   AndroidSystemStatus.isEmulator       // true if the application is running in a emulator Android
   AndroidSystemStatus.apiLevel         // 27 for example
   AndroidSystemStatus.model            // "SM-J7008" for example, if the device is a Samsung J7
+```
 
+## Free available storage 
+
+This function returns a Promise which, when it resolves, gives the number of free bytes in the disk.
+The Promise will reject if it's not possible to get this info for some reason.
+See more about it in the [Documentations](https://developer.android.com/reference/android/os/Environment#getExternalStorageDirectory()) of Android system.
+
+> Take care, the free disk space changes frequently
+
+```javascript
+try {
+  let nBytes = await AndroidSystemStatus.getFreeDiskStorage();
+  /* Do Something */
+} catch(error) {
+  /* Work Around */
+}
+
+// OR
+
+AndroidSystemStatus.getFreeDiskStorage()
+.then(nBytes => {
+ /* Do Something */
+}
+).catch(error => {
+ /* Work Around */
+});
 ```
 
 ## Battery
