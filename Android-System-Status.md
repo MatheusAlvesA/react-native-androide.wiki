@@ -12,6 +12,20 @@ import { AndroidSystemStatus} from 'react-native-androide'
 
 **Note:** All the functions of this module are async and return [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). So you can use await to see de results or use _.then()_.
 
+## Constants
+
+Some informations about the Android system is fixed, or at least does not change frequently. Information like this has been wrapped in constants described below.
+
+```javascript
+  AndroidSystemStatus.brand            // "Samsung" for example
+  AndroidSystemStatus.deviceCountry    // "US" for example
+  AndroidSystemStatus.systemVersion    // "8.1.0" for example
+  AndroidSystemStatus.isEmulator       // true if the application is running in a emulator Android
+  AndroidSystemStatus.apiLevel         // 27 for example
+  AndroidSystemStatus.model            // "SM-J7008" for example, if the device is a Samsung J7
+
+```
+
 ## Battery
 
 You can see how much charge the battery have:
