@@ -25,6 +25,17 @@ Some informations about the Android system is fixed, or at least does not change
   AndroidSystemStatus.model            // "SM-J7008" for example, if the device is a Samsung J7
 ```
 
+## Current language of the device
+
+```javascript
+  // Note: this Promise will never reject
+  let lang = await AndroidSystemStatus.getCurrentLanguage();
+  // OR
+  AndroidSystemStatus.getCurrentLanguage().then(lang => {/* do something with the lang */});
+```
+
+Some examples of languages returned: pt-BR, pt-PT, en-US...
+
 ## Free available storage 
 
 This function returns a Promise which, when it resolves, gives the number of free bytes in the disk.
