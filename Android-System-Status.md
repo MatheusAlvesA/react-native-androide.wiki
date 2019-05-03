@@ -111,6 +111,8 @@ try {
   /*
     Get the ip address of the device on local network
     Only local ip is returned, for example: 192.168.10.2
+
+    Note: The Promise will be rejected if the wifi are not connected, use AndroidSystemStatus.isWifiConnected() to check before
   */
   let ipAddress = await AndroidSystemStatus.getIpAddress();
 
