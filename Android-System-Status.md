@@ -96,3 +96,32 @@ AndroidSystemStatus.batteryIsCharging().then(result => {
 ```
 
 When resolved, the promise give you a boolean that represents if the battery is charging.
+
+## Wi-Fi infos
+
+This functions give you a few informations about the status of Wi-Fi and network.
+
+**Important note:** This functions require a special permission: android.permission.ACCESS_WIFI_STATE. To grant the required permission, add this line: ``` <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" /> ``` to the Manifest File located in ``` android\app\src\main\AndroidManifest.xml ```. If this permission are not guaranteed all promises will be rejected.
+
+```javascript
+try {
+
+  /*
+    Get the ip address of the device on local network
+    Only local ip is returned, for example: 192.168.10.2
+  */
+  let ipAddress = await AndroidSystemStatus.getIpAddress();
+
+  // Returns the mac address of the device in a string
+  let macAddress = await AndroidSystemStatus.getMacAddress();
+
+  // Returns if(true or false) the user has been activated the Wi-Fi
+  let isEnabled = await AndroidSystemStatus.isWifiEnabled();
+
+  // Returns if(true or false) the Device has been connected on some Router
+  let isConnected = await AndroidSystemStatus.isWifiConnected();
+
+} catch(error) {
+  // Possibly access denied because android.permission.ACCESS_WIFI_STATE is not present.
+}
+```
