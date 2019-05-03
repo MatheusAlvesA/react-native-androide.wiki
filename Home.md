@@ -4,7 +4,7 @@ This library is dedicated to facilitate the life of the react android developers
 
 The library is in constant development, so, go to the [Issues](https://github.com/MatheusAlvesA/react-native-android/issues) if you see a bug or have a amazing idea to share.
 
-On the side menu, you can check the Docs of the features implemented until now.
+On the side menu(or bellow), you can check the Docs of the features implemented until now.
 
 ## List of Features:
 > Click on the feature name to see how to use.
