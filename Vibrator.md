@@ -1,0 +1,20 @@
+# Using vibration API
+
+The react-native project already have a vibration API, but that one give you a some more features.
+
+You will need to import the module from the library.
+
+```javascript
+import { Vibrator } from 'react-native-androide';
+```
+
+**Note 1:** This module requires a especial permission: _VIBRATE_. To grant the required permission, add this line: 
+`<uses-permission android:name="android.permission.VIBRATE" />` to the Manifest File located in `android\app\src\main\AndroidManifest.xml`. If this permission are not guaranteed almost all promises will be rejected.
+
+**Note 2:** All the functions of this module are async and return [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). So you can use await to see de results or use _.then()_.
+
+## Useful Functions
+
+The functions on this session does not requires any permission and the promises will never reject.
+
+* `Vibrator.hasVibrator();`
