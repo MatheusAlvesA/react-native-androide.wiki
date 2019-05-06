@@ -18,3 +18,9 @@ import { Vibrator } from 'react-native-androide';
 The functions on this session does not requires any permission and the promises will never reject.
 
 * `Vibrator.hasVibrator();`
+
+This function returns a promise that when resolved give you a boolean that stands for if the device has a vibrator enabled.
+
+* `Vibrator.hasIntensityControl();`
+
+This important function returns a promise that when resolved give you a boolean that stands for if the system allow yout to choose what intensity the vibrator will vibrate. If the system does not allow intensity control all the functions still working but the chosen intensity will have no effect.
