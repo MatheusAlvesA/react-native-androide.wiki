@@ -11,3 +11,4 @@ On the side menu(or bellow), you can check the Docs of the features implemented 
 
 * [Toast](https://github.com/MatheusAlvesA/react-native-androide/wiki/Toast) - A simple and native way to show alerts to Android users.
 * [AndroidSystemStatus](https://github.com/MatheusAlvesA/react-native-androide/wiki/Android-System-Status) - Give informations about battery, Connection, and more.
+* [Vibrator](https://github.com/MatheusAlvesA/react-native-androide/wiki/Vibrator) - Allow you to perform vibration without devices.
