@@ -24,3 +24,19 @@ This function returns a promise that when resolved give you a boolean that stand
 * `Vibrator.hasIntensityControl();`
 
 This important function returns a promise that when resolved give you a boolean that stands for if the system allow yout to choose what intensity the vibrator will vibrate. If the system does not allow intensity control all the functions still working but the chosen intensity will have no effect.
+
+## Vibrating
+
+All the vibrations effects are executed by the function `Vibrator.vibrate();`, but that function can be called with differents type and number of arguments.
+
+* `Vibrator.vibrate(int time, int intensity);`
+
+Calling the vibrate function with two integers arguments(time and intensity) the device will vibrate for `time` milliseconds and force proportional to `intensity`. `intensity` must be a number between 1 and 100, if a different number is provided the _default_ intensity will be used.
+
+**Example:**
+```Javascript
+let time = 1000;
+let intensity = 100;
+let intensityReproduced = await Vibrator.vibrate(time, intensity);
+// Device will vibrate for one second with the maximum intensity
+```
