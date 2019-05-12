@@ -136,8 +136,32 @@ await Sound.seekTo(10000);
 Sound.seekTo(10000).then(r => {/*do something*/});
 ```
 
-Esta função reposiciona o cursor em uma determinada posição em milissegundos. Se um número negativo é fornecido, o cursor vai para 0 e se um número maior que `Sound.getDuration()` é fornecido, o cursor vai para `Sound.getDuration()`.
+This function reposition the cursor on a determinated position in milleconds. If a negative number is provided the cursor go to 0 and if a number grather than `Sound.getDuration()` is provided the cursor go to `Sound.getDuration()`.
 
 ## Listener to music finished playing
 
-### Todo
+```Javascript
+soundFinishedListener = null;
+
+//...
+
+someFunction() {
+  this.soundFinishedListener = Sound.setOnCompletionListener(() => {
+    /* Do something when the sound finished playing */
+  });
+}
+
+//...
+
+componentWillUnmount() {
+  if(this.soundFinishedListener !== null) {
+    this.soundFinishedListener.remove();
+  }
+}
+```
+
+`Sound.setOnCompletionListener()` register a callback function that is performed when any song is finished. It's important remove listener when component will be destroyed.
+
+## Other useful functions
+
+### To Do
