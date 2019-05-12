@@ -15,7 +15,7 @@ The source of the song to be played **must** be one of these three options:
 
 * **From the resources** (Easiest)
 
-In this case the song file must be placed on the res/raw directory: `android/app/src/main/res/raw`, if the path does not exist you can create. **Example:** if you want to play the click_effect.mp3 put it on `raw` dir and call `Sound.playNow('click_effect.mp3')`.
+In this case the song file must be placed on the res/raw directory: `android/app/src/main/res/raw`, if the path does not exist you can create. **Example:** if you want to play the click_effect.mp3 put it on `raw` dir and call `Sound.playNow('click_effect.mp3');`.
 
 * **From the Internet**
 
@@ -81,5 +81,13 @@ This functions can not be performed before `Sound.prepare(source)` or the promis
 If the song started playing and no problem occurs, the promise will be resolved with _true_, but if an error occurs, the promise will be rejected and `Sound.prepare(source)` should be called again.
 
 ## Pausing
+
+```Javascript
+Sound.pause();
+```
+
+If the sound is playing you can pause the execution and resume later. Just call `Sound.pause()` and then `Sound.play()` again to resume. If the module is not ready(Promise from `Sound.prepare()` resolved) the promise returned will reject.
+
+## Stoping
 
 ### To Do
