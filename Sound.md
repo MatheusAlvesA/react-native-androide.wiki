@@ -24,7 +24,7 @@ You can play a song directly from the internet if you have the direct link to it
 
 * **From the File System**
 
-If the song is on the device file system you can play it calling `Sound.playNow(path);`. _path_ must be the full path to the file, for **example:** `Sound.playNow("/data/media/0/Download/good_music.mp3");`. Unfortunately this method requires special permission: _READ_EXTERNAL_STORAGE_, see more bellow.
+If the song is on the device file system you can play it calling `Sound.playNow(path);`. _path_ must be the full path to the file, for **example:** `Sound.playNow("/data/media/0/Download/good_music.mp3");`. Unfortunately this method requires special permission: _READ_EXTERNAL_STORAGE_, [see more bellow](https://github.com/MatheusAlvesA/react-native-androide/wiki/Sound#play-song-from-file-system).
 
 **Note:** All the examples uses `Sound.playNow()`, but this function does not considers the buffering time, see `Sound.prepare()` and `Sound.play()` to a better otimization if you song is a big size file or is from the internet.
 
@@ -198,7 +198,29 @@ When resolved, the promise give to you a number on range of 0 to 1.
 ## Setting System volume of Media
 
 ```Javascript
-Sound.setStreamVolume(0.5);
+Sound.setSystemVolume(0.5);
 ```
 
 Volume must be on range of 0 to 1. Only the Media Stream Volume will be set. Take care, the promise will reject if the device is on **Do Not Disturb** mode, [see more](https://developer.android.com/reference/android/media/AudioManager.html#setStreamVolume(int,%2520int,%2520int)).
+
+## Play song from file system
+
+To play a song from the file system you will need the _READ_EXTERNAL_STORAGE_ permission. To grant the required permission, add this line: 
+`<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />` to the Manifest File located in `android\app\src\main\AndroidManifest.xml`. If this permission are not guaranteed `Sound.prepare(pathToFile)` and  `Sound.playNow(pathToFile)`promises will be rejected.
+
+In addition it will be necessary ask to the user this permision. To do this you have two option:
+
+* Use a native module on react-native called [PermissionsAndroid](https://facebook.github.io/react-native/docs/permissionsandroid).
+
+* Use the `Sound.requestPermission()` function.
+
+On this case just call `Sound.requestPermission()` and if the user grant the permission the promisse will be resolved with _true_, otherwise the promise will be resolved with _false_. See example bellow:
+
+```Javascript
+if(!await Sound.requestPermission()) {
+  alert('Access Denied to filesystem');
+  /* Work around */
+} else {
+  Sound.playNow("/data/media/0/Download/good_music.mp3");
+}
+```
