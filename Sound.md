@@ -1,6 +1,6 @@
 # The Sound Module
 
-This module allow you to perform sound on media stream of the device, as well as having controls over the volume of that stream.
+This module allow you to perform sound on media stream of the device, as well as having control over the volume of that stream.
 
 ![Print of media stream control](https://raw.githubusercontent.com/MatheusAlvesA/react-native-androide/master/Docs/imgs/media_stream_control.jpg)
 
@@ -28,7 +28,7 @@ If the song is on the device file system you can play it calling `Sound.playNow(
 
 **Note:** All the examples uses `Sound.playNow()`, but this function does not considers the buffering time, see `Sound.prepare()` and `Sound.play()` to a better otimization if you song is a big size file or is from the internet.
 
-**Note2:** All the functions on this module work asynchronously and return promises.
+**Note2:** All the functions on this module work asynchronously and return [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise).
 
 ## The easiest way
 
