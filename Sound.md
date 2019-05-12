@@ -206,7 +206,8 @@ Volume must be on range of 0 to 1. Only the Media Stream Volume will be set. Tak
 ## Play song from file system
 
 To play a song from the file system you will need the _READ_EXTERNAL_STORAGE_ permission. To grant the required permission, add this line: 
-`<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />` to the Manifest File located in `android\app\src\main\AndroidManifest.xml`. If this permission are not guaranteed `Sound.prepare(pathToFile)` and  `Sound.playNow(pathToFile)`promises will be rejected.
+`<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />` to the Manifest File located in `android\app\src\main\AndroidManifest.xml`.
+If this permission are not guaranteed the promises from `Sound.prepare(pathToFile)` and  `Sound.playNow(pathToFile)` will be rejected.
 
 In addition it will be necessary ask to the user this permision. To do this you have two option:
 
@@ -217,10 +218,10 @@ In addition it will be necessary ask to the user this permision. To do this you 
 On this case just call `Sound.requestPermission()` and if the user grant the permission the promisse will be resolved with _true_, otherwise the promise will be resolved with _false_. See example bellow:
 
 ```Javascript
-if(!await Sound.requestPermission()) {
+if(await Sound.requestPermission()) {
+  Sound.playNow("/data/media/0/Download/good_music.mp3");
+} else {
   alert('Access Denied to filesystem');
   /* Work around */
-} else {
-  Sound.playNow("/data/media/0/Download/good_music.mp3");
 }
 ```
