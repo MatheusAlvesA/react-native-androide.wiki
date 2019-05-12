@@ -122,6 +122,14 @@ Sound.getDuration().then(durationOfSong => {/*do something*/});
 
 This function is similar to previous, but returns the complete duration of the song in milliseconds. The promise will be rejected if `Sound.prepare ()` has not yet been called successfully.
 
+## Set the volume
+
+```Javascript
+Sound.setVolume(0.5);
+```
+
+Set the volume of song playing. The value must be on range of 0 to 1. If the `Sound.prepare()` has not been called yet the promise of this function will reject. **Note:** the initial volume is max(1.0).
+
 ## Seeking
 
 > Requires Android 8.0 (API level 26), otherwise the promise will be rejected.
@@ -163,5 +171,7 @@ componentWillUnmount() {
 `Sound.setOnCompletionListener()` register a callback function that is performed when any song is finished. It's important remove listener when component will be destroyed.
 
 ## Other useful functions
+
+## Geting Audio Focus
 
 ### To Do
