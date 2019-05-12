@@ -86,7 +86,7 @@ If the song started playing and no problem occurs, the promise will be resolved 
 Sound.pause();
 ```
 
-If the sound is playing you can pause the execution and resume later. Just call `Sound.pause()` and then `Sound.play()` again to resume. If the module is not ready(Promise from `Sound.prepare()` resolved) the promise returned will reject.
+If the sound is playing you can pause the execution and resume later. Just call `Sound.pause()` and then `Sound.play()` again to resume. If the module is not ready(Promise from `Sound.prepare()` is not resolved) the promise returned will reject.
 
 ## Stoping
 
