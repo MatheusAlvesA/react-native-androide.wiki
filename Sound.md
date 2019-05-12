@@ -127,13 +127,13 @@ This function is similar to previous, but returns the complete duration of the s
 > Requires Android 8.0 (API level 26), otherwise the promise will be rejected.
 
 ```Javascript
-// Both cases positioning the music playback cursor in 10 seconds
+// Both cases position the music playback cursor in 10 seconds
 await Sound.seekTo(10000);
 /*do something*/
 
 // OR
 
-Sound.seekTo(1000).then(r => {/*do something*/});
+Sound.seekTo(10000).then(r => {/*do something*/});
 ```
 
 Esta função reposiciona o cursor em uma determinada posição em milissegundos. Se um número negativo é fornecido, o cursor vai para 0 e se um número maior que `Sound.getDuration()` é fornecido, o cursor vai para `Sound.getDuration()`.
