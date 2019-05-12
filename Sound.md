@@ -46,7 +46,7 @@ The `Sound.prepare(source)` return a promise that resolves with _true_ when the 
 * If the internet connection is offline, in case of _source_ is a direct link from internet.
 * If you have no access to file system, in case of _source_ is a file from the device disk.
 
-Since there are several ways a song fails to play, it is important to take care of those rejections.
+Since there are several ways a song fails to prepare, it is important to take care of those rejections.
 
 ```Javascript
 let source = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3';
@@ -70,5 +70,16 @@ Sound.prepare(source)
 ```
 
 ## Playing
+
+```Javascript
+Sound.play();
+```
+
+When the promise of `Sound.prepare(source)` is already resolved you is able to perform `Sound.play()`.
+This functions can not be performed before `Sound.prepare(source)` or the promise will be rejected.
+
+If the song started playing and no problem occurs, the promise will be resolved with _true_, but if an error occurs, the promise will be rejected and `Sound.prepare(source)` should be called again.
+
+## Pausing
 
 ### To Do
