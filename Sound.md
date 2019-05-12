@@ -35,3 +35,7 @@ If the song is on the device file system you can play it calling `Sound.playNow(
 If you just want to play a song, you can call the `Sound.playNow(source)`. The variable sound stands for the _source_ of the song to be played. If there are no problems, the song will be played from beginning to end.
 
 **Note:** This function just executes `await Sound.prepare()` and then `Sound.play()`.
+
+## On your marks
+
+Before play a song is recommended prepare it. To prepare a song call `Sound.prepare(source)`, source must be like described on session [First look](https://github.com/MatheusAlvesA/react-native-androide/wiki/Sound/_edit#first-look)
