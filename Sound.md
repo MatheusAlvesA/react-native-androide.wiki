@@ -120,4 +120,8 @@ let durationOfSong = await Sound.getDuration();
 Sound.getDuration().then(durationOfSong => {/*do something*/});
 ```
 
+This function is similar to previous, but returns the complete duration of the song in milliseconds. The promise will be rejected if `Sound.prepare ()` has not yet been called successfully.
+
+## Seeking
+
 ### To Do
