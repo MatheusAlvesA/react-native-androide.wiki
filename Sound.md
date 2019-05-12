@@ -11,9 +11,20 @@ To use this module you will need to import it:
 import { Sound } from 'react-native-androide';
 ```
 
-The source of the song to be played *must* be one of these three options:
+The source of the song to be played **must** be one of these three options:
 
-* Todo
+* **From the resources** (Easiest)
+
+In this case the song file must be placed on the res/raw directory: `android/app/src/main/res/raw`, if the path does not exist you can create. **Example:** if you want to play the click_effect.mp3 put it on `raw` dir and call `Sound.playNow('click_effect.mp3')`.
+
+* **From the Internet**
+
+You can play a song directly from the internet if you have the direct link to it, but take care, a buffering will occur before the song start to play.
+**Example:** `Sound.playNow('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3');`.
+
+* **From the File System**
+
+If the song is on the device file system you can play it calling `Sound.playNow(path);`. _path_ must be the full path to the file, for example: "/data/media/0/Download/good_music.mp3". Unfortunately this method requires special permission: _READ_EXTERNAL_STORAGE_, see more bellow.
 
 ## The easiest way
 
