@@ -170,8 +170,35 @@ componentWillUnmount() {
 
 `Sound.setOnCompletionListener()` register a callback function that is performed when any song is finished. It's important remove listener when component will be destroyed.
 
-## Other useful functions
+# Other useful functions
 
 ## Geting Audio Focus
 
-### To Do
+> Requires Android 8.0 (API level 26), otherwise the promise will be rejected.
+
+```Javascript
+Sound.getAudioFocus();
+```
+
+This function make any other player currently playing stop, then your music will not be playing on top of any other.
+
+## Geting System volume of Media
+
+```Javascript
+let mediaVolume = await Sound.getSystemVolume();
+/*do something*/
+
+// OR
+
+Sound.getSystemVolume().then(mediaVolume => {/*do something*/});
+```
+
+When resolved, the promise give to you a number on range of 0 to 1.
+
+## Setting System volume of Media
+
+```Javascript
+Sound.setStreamVolume(0.5);
+```
+
+Volume must be on range of 0 to 1. Only the Media Stream Volume will be set. Take care, the promise will reject if the device is on **Do Not Disturb** mode, [see more](https://developer.android.com/reference/android/media/AudioManager.html#setStreamVolume(int,%2520int,%2520int)).
