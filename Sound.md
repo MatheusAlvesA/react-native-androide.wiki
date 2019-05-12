@@ -38,4 +38,37 @@ If you just want to play a song, you can call the `Sound.playNow(source)`. The v
 
 ## On your marks
 
-Before play a song is recommended prepare it. To prepare a song call `Sound.prepare(source)`, source must be like described on session [First look](https://github.com/MatheusAlvesA/react-native-androide/wiki/Sound#first-look)
+Before play a song is recommended prepare(buffering) it. To prepare a song call `Sound.prepare(source)`, _source_ must be like described on session [First look](https://github.com/MatheusAlvesA/react-native-androide/wiki/Sound#first-look).
+
+The `Sound.prepare(source)` return a promise that resolves with _true_ when the song is ready to play, and, the promise can be rejected for some reasons:
+
+* If the resources does not exists, in case of _source_ is a resource located in raw dir.
+* If the internet connection is offline, in case of _source_ is a direct link from internet.
+* If you have no access to file system, in case of _source_ is a file from the device disk.
+
+Since there are several ways a song fails to play, it is important to take care of those rejections.
+
+```Javascript
+let source = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3';
+
+try {
+  await Sound.prepare(source);
+  Sound.play();
+} catch(error) {
+  // Work around the error
+  console.log(error.message);
+}
+
+// OR
+
+Sound.prepare(source)
+.then(() => Sound.play())
+.catch(error => {
+  // Work around the error
+  console.log(error.message);
+});
+```
+
+## Playing
+
+### To Do
