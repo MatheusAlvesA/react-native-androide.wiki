@@ -90,4 +90,34 @@ If the sound is playing you can pause the execution and resume later. Just call 
 
 ## Stoping
 
+```Javascript
+Sound.stop();
+```
+
+This function is very similar to previous(pause), the difference is that once called, `Sound.play()` will not work again. You must call Sound.repare() first. This function free the memory used to allocate the resource.
+
+## Getting position of playback
+
+```Javascript
+let positionOfCursor = await Sound.getCurrentPosition();
+/*do something*/
+
+// OR
+
+Sound.getCurrentPosition().then(positionOfCursor => {/*do something*/});
+```
+
+With this function you can get the position(in milliseconds) of the cursor on the song currently playing. But it can only be called when the music is already loaded with `Sound.prepare()` or is playing with `Sound.playNow()` or `Sound.play()`. Otherwise the promise will be rejected.
+
+## Getting dutarion of song
+
+```Javascript
+let durationOfSong = await Sound.getDuration();
+/*do something*/
+
+// OR
+
+Sound.getDuration().then(durationOfSong => {/*do something*/});
+```
+
 ### To Do
