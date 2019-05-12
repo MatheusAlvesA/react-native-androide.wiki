@@ -26,8 +26,12 @@ You can play a song directly from the internet if you have the direct link to it
 
 If the song is on the device file system you can play it calling `Sound.playNow(path);`. _path_ must be the full path to the file, for **example:** `Sound.playNow("/data/media/0/Download/good_music.mp3");`. Unfortunately this method requires special permission: _READ_EXTERNAL_STORAGE_, see more bellow.
 
-**Note:** All the examples uses Sound.playNow(), but this function does not considers the buffering time, see Sound.prepare() and Sound.play() to a better otimization if you song is a big size file or is from the internet.
+**Note:** All the examples uses `Sound.playNow()`, but this function does not considers the buffering time, see `Sound.prepare()` and `Sound.play()` to a better otimization if you song is a big size file or is from the internet.
+
+**Note2:** All the functions on this module work asynchronously and return promises.
 
 ## The easiest way
 
 If you just want to play a song, you can call the `Sound.playNow(source)`. The variable sound stands for the _source_ of the song to be played. If there are no problems, the song will be played from beginning to end.
+
+**Note:** This function just executes `await Sound.prepare()` and then `Sound.play()`.
