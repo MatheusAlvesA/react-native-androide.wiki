@@ -78,7 +78,7 @@ Sound.play();
 When the promise of `Sound.prepare(source)` is already resolved you is able to perform `Sound.play()`.
 This functions can not be performed before `Sound.prepare(source)` or the promise will be rejected.
 
-If the song started playing and no problem occurs, the promise will be resolved with _true_, but if an error occurs, the promise will be rejected and `Sound.prepare(source)` should be called again.
+If the song started playing and no problem occurs, the promise will be resolved with _true_, but if an error occurs, the promise will be rejected and `Sound.prepare(source)` **must** be called again.
 
 ## Pausing
 
@@ -131,8 +131,6 @@ Sound.setVolume(0.5);
 Set the volume of song playing. The value must be on range of 0 to 1. If the `Sound.prepare()` has not been called yet the promise of this function will reject. **Note:** the initial volume is max(1.0).
 
 ## Seeking
-
-> Requires Android 8.0 (API level 26), otherwise the promise will be rejected.
 
 ```Javascript
 // Both cases position the music playback cursor in 10 seconds
