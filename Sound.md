@@ -170,7 +170,7 @@ componentWillUnmount() {
 
 # Other useful functions
 
-## Geting Audio Focus
+## Getting Audio Focus
 
 > Requires Android 8.0 (API level 26), otherwise the promise will be rejected.
 
@@ -180,7 +180,7 @@ Sound.getAudioFocus();
 
 This function make any other player currently playing stop, then your music will not be playing on top of any other.
 
-## Geting System volume of Media
+## Getting System volume of Media
 
 ```Javascript
 let mediaVolume = await Sound.getSystemVolume();
