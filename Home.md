@@ -13,3 +13,4 @@ On the side menu(or bellow), you can check the Docs of the features implemented 
 * [AndroidSystemStatus](https://github.com/MatheusAlvesA/react-native-androide/wiki/Android-System-Status) - Give informations about battery, Connection, and more.
 * [Vibrator](https://github.com/MatheusAlvesA/react-native-androide/wiki/Vibrator) - Allows you to perform vibration effects on devices.
 * [Sound](https://github.com/MatheusAlvesA/react-native-androide/wiki/Sound) - Play songs from app resources, local file or internet.
+* [KeepAwake](https://github.com/MatheusAlvesA/react-native-androide/wiki/KeepAwake) - Keep the screen or the CPU awake to you application.
