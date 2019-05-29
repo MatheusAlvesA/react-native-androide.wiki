@@ -19,4 +19,22 @@ If this permission are not guaranteed the promises of all functions of this modu
 
 ## Some useful constants
 
+This module provide some paths to known folders of the android system. The paths can be accessed by the constants listed below:
+
+```Javascript
+FileSystem.DownloadDir; // The default path to the Download folder
+FileSystem.DocumentsDir; // The default path to the Documents folder
+FileSystem.DCIMDir; // The default path to the user camera images folder
+FileSystem.PictureDir; // The default path to the pictures that is available to the user
+FileSystem.MusicDir; // The default path to the Music folder
+FileSystem.RingtoneDir; // The default path to the Ringtone folder
+FileSystem.DataAppDir; // The path to the installation folder of you App
+FileSystem.RootDir; // The path to the Root of the system
+FileSystem.separator; // The separator charactere of the filesystem, aka "/"
+```
+
+**Take care**, there is no guarantee that these folders actually exists.
+
+## Listing files
+
 ### To Do
