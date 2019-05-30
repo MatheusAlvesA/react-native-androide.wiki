@@ -73,4 +73,18 @@ If you have no access to the file system or the path is invalid, the pomise will
 
 ## Create a file
 
+To create a file call `FileSystem.mkfile(path)`. _path_ must be the full path to the new file.  
+This function returns a promise, example:
+
+```Javascript
+try {
+  await FileSystem.mkfile(FileSystem.DocumentsDir+FileSystem.separator+"newfile.txt");
+} catch(err) {
+  // work around
+}
+```
+If any problem occur and the file is not created, the promise is rejected.
+
+## Check if a file or directory exists
+
 ### To Do
