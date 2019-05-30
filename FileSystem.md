@@ -122,7 +122,7 @@ The returned promise will resolve with true or false, and will reject in case of
 ```Javascript
 let exist = null;
 try {
-  exist = await FileSystem.mkfile(FileSystem.DocumentsDir+FileSystem.separator+"some song.mp3");
+  exist = await FileSystem.exists(FileSystem.DocumentsDir+FileSystem.separator+"some song.mp3");
 } catch(err) {
   // work around
 }
