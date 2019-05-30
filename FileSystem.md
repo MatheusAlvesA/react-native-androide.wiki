@@ -33,7 +33,7 @@ FileSystem.RootDir; // The path to the Root of the system
 FileSystem.separator; // The separator charactere of the filesystem, aka "/"
 ```
 
-**Take care**, there is no guarantee that these folders actually exists.
+**Beware**, there is no guarantee that these folders actually exists.
 
 ## Listing files
 
