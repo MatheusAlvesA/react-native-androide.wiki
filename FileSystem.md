@@ -139,7 +139,7 @@ try {
   // work around
 }
 ```
-The promise can be rejected for some reasons, so take better care of this.
+The promise can be rejected for some reasons(like file not exists, path invalid and so on), so take better care of this.
 
 ## Write File
 
