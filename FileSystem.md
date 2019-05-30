@@ -147,4 +147,32 @@ The promise can be rejected for some reasons(like file not exists, path invalid 
 
 ## Write File
 
+To write on a file you will call `FileSystem.read(path, data, append);`  
+\<String\> _path_ is the full path to an **existing** file.  
+\<String\> _data_ is the full data **encoded in Base64**. See how to encode below.  
+\<boolean\> _append_ (optional) It's if the data must be placed on the end of the file or not.
+
+Example:
+```Javascript
+let fullPath = FileSystem.DocumentsDir+FileSystem.separator+"test.txt";
+try {
+  let dataEncoded = await FileSystem.base64Encode("Test string to be written to a file");
+  // Write data to a file and overwrite any existing data
+  await FileSystem.write(fullPath, dataEncoded);
+  // The file test.txt in Documents folder now have "Test string to be written to a file"
+
+  // Appending more data
+  let moreData = await FileSystem.base64Encode("\n Line 02");
+  await FileSystem.write(fullPath, moreData, true);
+  /* The file test.txt in Documents folder now have:
+    "Test string to be written to a file
+     Line 02"
+  */
+} catch(err) {
+   // Failed to write, work around
+}
+```
+
+## Deleting files and folders
+
 ### To Do
