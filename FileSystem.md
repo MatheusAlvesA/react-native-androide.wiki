@@ -2,6 +2,10 @@
 
 This module allow access to the file system of the device. You can create file; write/append data to a created file; list files of a directory and more.
 
+```javascript
+import { FileSystem } from 'react-native-androide';
+```
+
 To use this module it's necessary garant the access to write on the file system. To grant the required permission, add this line:  
 `<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />` to the Manifest File located in `android\app\src\main\AndroidManifest.xml`.
 
