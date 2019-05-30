@@ -113,7 +113,7 @@ try {
 ## Check if a file or directory exists
 
 To check if a file or directory exists call `FileSystem.exists(path)` _path_ must be the full path.
-Th returned promise will resolve with true or false, and will reject in case of any error, like ivalid path.
+The returned promise will resolve with true or false, and will reject in case of any error, like ivalid path.
 
 ```Javascript
 let exist = null;
@@ -125,5 +125,22 @@ try {
 ```
 
 ## Read file
+
+To read a file you will use `FileSystem.read(path)`. _path_ must be the full path to a existing file.
+This function will return a Promise that resolves with all data from the file **encoded in [Base64](https://en.wikipedia.org/wiki/Base64)**.  
+You can decode the data from Base64 using the function `FileSystem.base64Decode()` described below.
+
+```Javascript
+let allData = "";
+try {
+  allData = await FileSystem.read(FileSystem.DocumentsDir+FileSystem.separator+"some song.mp3");
+} catch(err) {
+  console.log(err.message);
+  // work around
+}
+```
+The promise can be rejected for some reasons, so take better care of this.
+
+## Write File
 
 ### To Do
