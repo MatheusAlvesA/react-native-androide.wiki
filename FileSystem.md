@@ -85,6 +85,45 @@ try {
 ```
 If any problem occur and the file is not created, the promise is rejected.
 
+## Create Directory
+
+To create a directory call `FileSystem.mkdirs(path)`. _path_ must be the full path to the new folder. This function returns a promise.
+
+This function will create any necessary parent path to the new directory, for example:
+
+```Javascript
+try {
+  // This one will just create "newDir" inside documents dir
+  await FileSystem.mkdirs(FileSystem.DocumentsDir
+                          +FileSystem.separator
+                          +"newDir");
+
+  // This will create "subDirectory" inside documents dir,
+  // and then will create "subSubDirectory" inside "subDirectory"
+  await FileSystem.mkdirs(FileSystem.DocumentsDir
+                          +FileSystem.separator
+                          +"subDirectory"
+                          +FileSystem.separator
+                          +"subSubDirectory");
+} catch(err) {
+  // work around
+}
+```
+
 ## Check if a file or directory exists
+
+To check if a file or directory exists call `FileSystem.exists(path)` _path_ must be the full path.
+Th returned promise will resolve with true or false, and will reject in case of any error, like ivalid path.
+
+```Javascript
+let exist = null;
+try {
+  exist = await FileSystem.mkfile(FileSystem.DocumentsDir+FileSystem.separator+"some song.mp3");
+} catch(err) {
+  // work around
+}
+```
+
+## Read file
 
 ### To Do
