@@ -147,7 +147,7 @@ The promise can be rejected for some reasons(like file not exists, path invalid 
 
 ## Write File
 
-To write on a file you will call `FileSystem.read(path, data, append);`  
+To write in a file you will call `FileSystem.read(path, data, append);`  
 \<String\> _path_ is the full path to an **existing** file.  
 \<String\> _data_ is the full data **encoded in Base64**. See how to encode below.  
 \<boolean\> _append_ (optional) It's if the data must be placed on the end of the file or not.
@@ -174,5 +174,19 @@ try {
 ```
 
 ## Deleting files and folders
+
+To delete a file or folder call `FileSystem.rm(path);`. This is a async function that, when resolved, ensures that the file has been deleted. The promise will reject if the path is invalid or you have no access to the File System.
+
+> **Caution!** If _path_ is a directory, all the files and sub directories will be deleted.
+
+```Javascript
+// Deleting the "test.txt" inside Documents dir
+FileSystem.rm(FileSystem.DocumentsDir+FileSystem.separator+"test.txt");
+
+// Deleting the documents dir and ALL files and folders from it
+FileSystem.rm(FileSystem.DocumentsDir);
+```
+
+## Base64 Encode/Decode
 
 ### To Do
