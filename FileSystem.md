@@ -37,8 +37,7 @@ FileSystem.separator; // The separator charactere of the filesystem, aka "/"
 
 ## Listing files
 
-To list files and subdirectories from a path call: `FileSystem.ls(path)`. Where _path_ stand for the **full** path of the directory.  
-The function returns a Promise that, when resolved, give to you a _Array_ of _Objects_.  
+To list files and subdirectories from a path call: `FileSystem.ls(path)`. Where _path_ stand for the **full** path of the directory. The function returns a Promise that, when resolved, give to you a _Array_ of _Objects_.  
 The objects on the array have 3 keys:  
 _name_, a _string_ with the name of the file;  
 _isDir_, a _boolean_ that stands for if is a directory or not;  
