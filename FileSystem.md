@@ -132,7 +132,7 @@ try {
 
 To read a file you will use `FileSystem.read(path)`. _path_ must be the full path to a existing file.
 This function will return a Promise that resolves with all data from the file **encoded in [Base64](https://en.wikipedia.org/wiki/Base64)**.  
-You can decode the data from Base64 using the function `FileSystem.base64Decode()` described below.
+You can decode the data from Base64 using the function `FileSystem.base64Decode()` described [below](https://github.com/MatheusAlvesA/react-native-androide/wiki/FileSystem#base64-encodedecode).
 
 ```Javascript
 let allData = "";
@@ -149,7 +149,7 @@ The promise can be rejected for some reasons(like file not exists, path invalid 
 
 To write in a file you will call `FileSystem.read(path, data, append);`  
 \<String\> _path_ is the full path to an **existing** file.  
-\<String\> _data_ is the full data **encoded in Base64**. See how to encode below.  
+\<String\> _data_ is the full data **encoded in Base64**. 
 \<boolean\> _append_ (optional) It's if the data must be placed on the end of the file or not.
 
 Example:
@@ -189,4 +189,15 @@ FileSystem.rm(FileSystem.DocumentsDir);
 
 ## Base64 Encode/Decode
 
-### To Do
+To use properly this module, it's important encode data **before** write in a file.
+```Javascript
+  let dataEncoded = await FileSystem.base64Encode("Test string to be written to a file");
+```
+
+Additionally `FileSystem.read(path)` aways return a Base64 encoded data. To decode, you can do:
+
+```Javascript
+  let dataDecoded = await FileSystem.base64Decode(dataEncoded);
+```
+
+**Note:** Both functions is `async`, so you need to use `await` or `.then()` sintax.
