@@ -114,6 +114,20 @@ try {
 }
 ```
 
+## Rename file
+
+To rename a file call `FileSystem.rename(path, newName)`. _path_ must be the full path to the file and _newName_ is just the new name of the file.  
+This function returns a promise, example:
+
+```Javascript
+try {
+  await FileSystem.rename(FileSystem.DocumentsDir+FileSystem.separator+"file.txt", "renamedFile.txt");
+} catch(err) {
+  // work around
+}
+```
+If any problem occur and the file is not renamed, the promise is rejected.
+
 ## Check if a file or directory exists
 
 To check if a file or directory exists call `FileSystem.exists(path)` _path_ must be the full path.
