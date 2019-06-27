@@ -15,3 +15,4 @@ On the side menu(or bellow), you can check the Docs of the features implemented 
 * [Sound](https://github.com/MatheusAlvesA/react-native-androide/wiki/Sound) - Play songs from app resources, local file or internet.
 * [KeepAwake](https://github.com/MatheusAlvesA/react-native-androide/wiki/KeepAwake) - Keep the screen or the CPU awake to you application.
 * [FileSystem](https://github.com/MatheusAlvesA/react-native-androide/wiki/FileSystem) - Navigate through the file system and read or write files.
+* [Downloader](https://github.com/MatheusAlvesA/react-native-androide/wiki/Downloader) - Download files through the native Download Manager of Android system.
