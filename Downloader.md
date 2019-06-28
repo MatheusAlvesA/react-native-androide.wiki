@@ -35,7 +35,7 @@ const config = {
                 headers: {
                            'User-Agent': 'My Application'
                          },
-		hide: true
+		hide: false
 	};
 
 // Starting download
@@ -49,3 +49,10 @@ Downloader.download(config).then(id => {
 /* Do something */
 });
 ```
+
+The example above will produce this download:  
+ToDo
+
+## Watch the progress of a download
+
+### ToDo
