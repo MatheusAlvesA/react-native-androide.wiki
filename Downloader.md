@@ -13,7 +13,7 @@ import { Downloader} from 'react-native-androide';
 To download files use the `Downloader.download(config);` function. `config` is a object with 5 attributes:
  
 | Attribute  | Type | Description | Required |
-| ------------- | ------------- | ------------- | ------------- |
+| ------ | -------- | ----------- | -------- |
 | **url** | \<string\> | The full url to the file that will be downloaded | yes |
 | **title** | \<string\> | The title to the notification bar | no |
 | **description** | \<string\> | The description to the notification bar | no |
@@ -53,6 +53,49 @@ Downloader.download(config).then(id => {
 The example above will produce this download:  
 ToDo
 
-## Watch the progress of a download
+## Watch download progress
+
+To see the status of a initialized download you can use a event listener function. To set the listener use `Downloader.setProgressListener(func)`, `func` is you defined function to watch the status. The `func` will receive a object with following attributes:
+
+| Attribute  | Type | Description |
+| ------ | -------- | ----------- |
+| **id** | \<string\> | The unique id of this download |
+| **progress** | \<number\> | A number from 0 to 1 that stands for the progress of the download. (0.25 = 25%) |
+| **finished** | \<bool\> | If the download is finished or not |
+| **error** | \<bool\> | If the download failed or not |
+
+**Note:** The callback function func will be called every 1 second (average), but the data may be equal to data from the previous call.
+
+Example:
+```Javascript
+
+async function download(url) {
+  const config = {
+		url,
+		title: 'The Title',
+		description: 'The Description',
+		destination: FileSystem.DownloadDir+'/test.txt',
+                headers: {
+                           'User-Agent': 'My Application'
+                         },
+		hide: false
+	};
+
+  // Starting download
+  const id = await Downloader.download(config);
+  // Setting the event listener
+  Downloader.setProgressListener(r => {
+    if(r.id == id) {
+      this.setState({downloadProgress: r.progress});
+      if(r.finished && !r.error) {
+        alert('Download completed');
+      }
+    }
+  });
+
+}
+```
+
+## Canceling a download
 
 ### ToDo
