@@ -51,7 +51,7 @@ Downloader.download(config).then(id => {
 ```
 
 The example above will produce this download:  
-ToDo
+![Print Download](https://raw.githubusercontent.com/MatheusAlvesA/react-native-androide/master/Docs/imgs/download.jpg)
 
 ## Watch download progress
 
