@@ -70,19 +70,8 @@ Example:
 ```Javascript
 
 async function download(url) {
-  const config = {
-		url,
-		title: 'The Title',
-		description: 'The Description',
-		destination: FileSystem.DownloadDir+'/test.txt',
-                headers: {
-                           'User-Agent': 'My Application'
-                         },
-		hide: false
-	};
-
   // Starting download
-  const id = await Downloader.download(config);
+  const id = await Downloader.download({url}); // Equivalent to { url: url }
   // Setting the event listener
   Downloader.setProgressListener(r => {
     if(r.id == id) {
@@ -98,4 +87,13 @@ async function download(url) {
 
 ## Canceling a download
 
-### ToDo
+To cancel a download call `Downloader.cancel(id);`, *id* is the unique id of the started download. This function return a Promise that resolves with *true* if the download was canceled and *false* if the download can not be canceled for any reason.
+
+Example:
+```Javascript
+if(await Downloader.cancel(id)) {
+  // Dawnload Canceled
+} else {
+  //  fail to cancel
+}
+```
