@@ -10,7 +10,7 @@ import { Downloader} from 'react-native-androide';
 
 ## Downloading
 
-The download files use the `Downloader.download(config);` function. `config` is a object with 5 attributes:
+To download files use the `Downloader.download(config);` function. `config` is a object with 5 attributes:
  
 | Attribute  | Type | Description | Required |
 | ------------- | ------------- | ------------- | ------------- |
