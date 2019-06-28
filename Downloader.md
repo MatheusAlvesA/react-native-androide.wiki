@@ -23,6 +23,8 @@ To download files use the `Downloader.download(config);` function. `config` is a
 
 \*To Hide a Download from the notifications bar you will need to put `<uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION" />` in the application's manifest.
 
+The download function returns a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) that resolves with the `id` of the download. This `id` can be used to see the status of the download or cancel it.
+
 Example:
 ```Javascript
 const config = {
@@ -37,12 +39,13 @@ const config = {
 	};
 
 // Starting download
+
 const id = await Downloader.download(config);
-// Do something
+/* Do something */
 
 // OR
 
 Downloader.download(config).then(id => {
-// Do something
+/* Do something */
 });
 ```
