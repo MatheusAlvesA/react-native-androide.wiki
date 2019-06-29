@@ -1,7 +1,8 @@
 # Download Manager
 
 The Android System provides, since the version 3.0, a Download Manager that can be used by any application installed on the device. This module provides a small API to interact with this Download Manager and make downloads through http/https requests.  
-Make sure that you have `<uses-permission android:name="android.permission.INTERNET" />` and `<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />` on the manifest file of you application, and take a look of how to get permission to the file system in [File System Module](https://github.com/MatheusAlvesA/react-native-androide/wiki/FileSystem)
+Make sure that you have `<uses-permission android:name="android.permission.INTERNET" />` and `<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />` on the manifest file of you application.  
+Take a look of how to get permission to the file system in [File System Module](https://github.com/MatheusAlvesA/react-native-androide/wiki/FileSystem).
 
 Before anything import the module:
 ```javascript
