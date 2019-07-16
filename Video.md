@@ -19,7 +19,7 @@ A video from the Internet that starts as soon as the buffer is ready and is stre
             width: '100%',
             height: 300
           }}
-          url='https://www.radiantmediaplayer.com/media/bbb-360p.mp4'
+          src='https://www.radiantmediaplayer.com/media/bbb-360p.mp4'
           autoPlay={true}
           stretch={true}
       />
@@ -32,7 +32,7 @@ A video from the Filesystem that starts as soon as the buffer is ready and do no
             width: '100%',
             height: 300
           }}
-          url={FileSystem.DownloadDir + '/video.mp4'}
+          src={FileSystem.DownloadDir + '/video.mp4'}
           autoPlay={true}
           disableSeekTo={true}
       />
@@ -44,11 +44,11 @@ There is some props that you can set to configure the player:
 
 |  Prop  |   Type   | Description | Required |
 | ------ | -------- | ----------- | -------- |
-| **url** | \<string\> | The full path to the video on the file system, or, the URL to the video (must start with http or https) | Yes |
+| **src** | \<string\> | The full path to the video on the file system, or, the URL to the video (must start with http or https) | Yes |
 | **autoPlay** | \<bool\> | If true, the video starts as soon it is ready. (Default false) | No |
 | **disableSeekTo** | \<bool\> | If true, the user will be not able to seek on video. (Default false) | No |
 | **disableControls** | \<bool\> | If true, the controls will be hided. (Default false) | No |
 | **stretch** | \<bool\> | If true, the video fit the view size defined in style prop. This may change the aspect ratio of the video. (Default false) | No |
 | **style** | \<object\> | The style to be applied, any style of [View](https://facebook.github.io/react-native/docs/view) can be used, exept for: overflow, display, alignItems and justifyContent | Yes* |
 
-* Only width and height are required.
+\* Only width and height are required.
