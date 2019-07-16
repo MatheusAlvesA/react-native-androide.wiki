@@ -3,7 +3,7 @@
 If you want to display videos from the filesystem or the internet use the Video Module.
 
 ```javascript
-import { Downloader} from 'react-native-androide';
+import { Video } from 'react-native-androide';
 ```
 
 This module allows you to display video through a simple visualization box with basic controls.
