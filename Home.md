@@ -16,3 +16,4 @@ On the side menu(or bellow), you can check the Docs of the features implemented 
 * [KeepAwake](https://github.com/MatheusAlvesA/react-native-androide/wiki/KeepAwake) - Keep the screen or the CPU awake to you application.
 * [FileSystem](https://github.com/MatheusAlvesA/react-native-androide/wiki/FileSystem) - Navigate through the file system and read or write files.
 * [Downloader](https://github.com/MatheusAlvesA/react-native-androide/wiki/Downloader) - Download files through the native Download Manager of Android system.
+* [Video](https://github.com/MatheusAlvesA/react-native-androide/wiki/Video) - A React Component that display video with some controls to the user.
