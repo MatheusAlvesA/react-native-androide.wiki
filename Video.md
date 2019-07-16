@@ -6,7 +6,7 @@ If you want to display videos from the Filesystem or the Internet use the Video 
 import { Video } from 'react-native-androide';
 ```
 
-This module allows you to display video through a simple visualization box with basic controls.
+This module allows you to display video through a simple visualization box with basic controls. If you need more control over the player, check this [alternative library](https://github.com/react-native-community/react-native-video).
 
 ![Print Video View](https://raw.githubusercontent.com/MatheusAlvesA/react-native-androide/master/Docs/imgs/video_view_print.jpg)
 
