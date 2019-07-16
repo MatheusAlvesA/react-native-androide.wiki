@@ -49,6 +49,8 @@ There is some props that you can set to configure the player:
 | **disableSeekTo** | \<bool\> | If true, the user will be not able to seek on video. (Default false) | No |
 | **disableControls** | \<bool\> | If true, the controls will be hided. (Default false) | No |
 | **stretch** | \<bool\> | If true, the video fit the view size defined in style prop. This may change the aspect ratio of the video. (Default false) | No |
+| **playIcon** | \<string\> | The [source](https://facebook.github.io/react-native/docs/image#source) of a image that will be displayed instead the default play button | No |
+| **pauseIcon** | \<string\> | The [source](https://facebook.github.io/react-native/docs/image#source) of a image that will be displayed instead the default pause button | No |
 | **style** | \<object\> | The style to be applied, any style of [View](https://facebook.github.io/react-native/docs/view) can be used, exept for: overflow, display, alignItems and justifyContent | Yes* |
 
 \* Only width and height are required.
