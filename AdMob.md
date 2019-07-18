@@ -55,3 +55,20 @@ import { AdMobBanner } from "react-native-androide";
 
 This component will show a `Banner` Ad on the screen and then call the `onLoad`, or, will call `onFailedToLoad` if something is not working.  
 **Note:** The `adUnitID` is a test id, like described above.
+
+### Sizes
+
+There are 6 different sizes of banners that you can choose. To choose a size put one of the valid values on the `adSize` prop. The full list of sizes is:
+
+| Value | Description | Availability | Size |
+| ----- | ----------- | ------------ | ---- |
+| banner | Standard Banner | Phones and Tablets | 320x50 |
+| largeBanner | Large Banner | Phones and Tablets | 320x100 |
+| mediumRectangle | IAB Medium Rectangle | Phones and Tablets | 300x250 |
+| fullBanner | 	IAB Full-Size Banner | Tablets | 468x60 |
+| leaderboard | IAB Leaderboard | Tablets | 728x90 |
+| smartBanner | Smart Banner | Phones and Tablets | Screen width x 32\|50\|90 |
+
+### Event Listeners
+
+To Do
