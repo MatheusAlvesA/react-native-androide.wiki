@@ -5,7 +5,7 @@ You can check the [Official Site](https://admob.google.com/home/) and create a a
 
 # First Things First
 
-In order to associate you admob account with you App you will need two codes: The `Application's ID` and the `AD Unit ID`. Both this codes you can found in you AdMob Acount. **However**, in the development phase of you App, it is nescessary use the `test application's id` and `test unit id`, otherwise you account can be banned from AdMob Plataform, [see more](https://developers.google.com/admob/android/test-ads).
+In order to associate you admob account with you App you will need two codes: The `Application's ID` and the `AD Unit ID`. Both this codes you can found in you AdMob Acount. **However**, in the development phase of you App, it is nescessary to use the `test application's id` and `test unit id`, otherwise you account can be banned from AdMob Plataform, [see more](https://developers.google.com/admob/android/test-ads).
 
 To configure the `Application's ID` open the Manifest file located in `android\app\src\main\AndroidManifest.xml` and add the test id inside the `application` tag:
 ```XML
@@ -20,9 +20,9 @@ To configure the `Application's ID` open the Manifest file located in `android\a
 </application>
 ```
 
-`ca-app-pub-3940256099942544~3347511713` is the test Applicaton ID that must be replaced later when you finish the project and build the release version of you React App.
+**ca-app-pub-3940256099942544~3347511713** is the test Application ID that must be replaced later when you finish the project and build the release version of you React App.
 
-To display any AD you will need a `test AD Unit ID`. There are one id for each type of AD, the table bellow will help you to choose the right one:
+To display any AD you will need a `test AD Unit ID`. There are one id for each type of AD, the table below will help you to choose the right one:
 
 | Ad Type | Test ad unit ID |
 | ------- | --------------- |
@@ -31,7 +31,7 @@ To display any AD you will need a `test AD Unit ID`. There are one id for each t
 | **Interstitial Video** | ca-app-pub-3940256099942544/8691691433 |
 | **Rewarded Video** | ca-app-pub-3940256099942544/5224354917 |
 
-**Remember:** When you finnish you application change the `Application's ID` and the `AD Unit ID` for the IDs provided by the AdMob Plataform on you account.
+**Remember:** When you finish you App, change the `Application's ID` and the `AD Unit ID` for the IDs provided by the AdMob Platform on your account.
 
 # Banner
 
