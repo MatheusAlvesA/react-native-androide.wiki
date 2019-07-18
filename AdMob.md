@@ -35,4 +35,23 @@ To display any AD you will need a `test AD Unit ID`. There are one id for each t
 
 # Banner
 
-Todo
+Maybe the easiest type of Ad is the Ad Banner. The Ad Banner is an image, gif, text, or something like this that is placed in the screen and can be clicked by the user.
+
+![AdMob Banner Print](https://raw.githubusercontent.com/MatheusAlvesA/react-native-androide/master/Docs/imgs/admob_banner_print.jpg)
+
+### Usage
+```Javascript
+import { AdMobBanner } from "react-native-androide";
+```
+
+```Javascript
+<AdMobBanner
+   adSize="banner"
+   adUnitID="ca-app-pub-3940256099942544/6300978111"
+   onLoad={() => console.log("Ad loaded successfully")}
+   onFailedToLoad={m => console.log("Ad failed to load because of:"+m)}
+/>
+```
+
+This component will show a `Banner` Ad on the screen and then call the `onLoad`, or, will call `onFailedToLoad` if something is not working.  
+**Note:** The `adUnitID` is a test id, like described above.
