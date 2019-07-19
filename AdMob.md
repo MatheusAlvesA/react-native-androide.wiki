@@ -103,21 +103,21 @@ import { AdMobInterstitial } from "react-native-androide";
     );
 
     // Setting the Event listeners
-    AdMobInterstitial.setInterstitialOpenedListener(
+    AdMobInterstitial.setOpenedListener(
        info => {
                  console.log('The Insterstitial Ad was opened, id:'+info.id);
                  this.setState({ interstitialReady: false}); // Ad was consumed
                }
     );
-    AdMobInterstitial.setInterstitialClosedListener(
+    AdMobInterstitial.setClosedListener(
        info => {
                  console.log('The Insterstitial Ad was closed, id:'+info.id);
                  await AdMobInterstitial.requestAd(); // Preparing the Ad again
                }
-    )
-    AdMobInterstitial.setInterstitialClickedListener(
+    );
+    AdMobInterstitial.setClickedListener(
        info => console.log('The Insterstitial Ad was clicked, id:'+info.id)
-    )
+    );
 
     // Requesting ad and, if ok, showing
     if (await AdMobInterstitial.requestAd()) {
@@ -150,15 +150,15 @@ Prepares the next Ad to be showed. It's an async function that resolves with tru
 
 Show the Ad to the User. This function cannot be called before the promise from `requestAd()` is resolved.
 
-* `AdMobInterstitial.setInterstitialOpenedListener(<function>)`
+* `AdMobInterstitial.setOpenedListener(<function>)`
 
 Calls the function provided whenever the Ad is opened.
 
-* `AdMobInterstitial.setInterstitialClosedListener(<function>)`
+* `AdMobInterstitial.setClosedListener(<function>)`
 
 Calls the function provided whenever the Ad is closed.
 
-* `AdMobInterstitial.setInterstitialClickedListener(<function>)`
+* `AdMobInterstitial.setClickedListener(<function>)`
 
 Calls the function provided whenever the Ad is clicked.
 
@@ -169,3 +169,7 @@ Calls the function provided whenever the Ad is clicked.
   "id": "<YOUR-AD-APPLICATION-CODE>"
 }
 ```
+
+# Rewarded Video
+
+## In development...
