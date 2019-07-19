@@ -92,3 +92,73 @@ To use a Interstitial Ad import the module:
 ```Javascript
 import { AdMobInterstitial } from "react-native-androide";
 ```
+
+### Usage 
+
+```Javascript
+  prepareInterstitial = async () => {
+    // Setting the Ad Unit ID
+    await AdMobInterstitial.setAdUnitID(
+      "ca-app-pub-3940256099942544/1033173712"
+    );
+
+    // Setting the Event listeners
+    AdMobInterstitial.setInterstitialOpenedListener(
+       info => console.log('The Insterstitial Ad was opened, id:'+info.id)
+    );
+    AdMobInterstitial.setInterstitialClosedListener(
+       info => {
+                 console.log('The Insterstitial Ad was closed, id:'+info.id);
+                 await AdMobInterstitial.requestAd(); // Preparing again
+       }
+    )
+    AdMobInterstitial.setInterstitialClickedListener(
+       info => console.log('The Insterstitial Ad was clicked, id:'+info.id)
+    )
+
+    // Requesting ad and, if ok, showing
+    if (await AdMobInterstitial.requestAd()) {
+     this.setState({ interstitialReady: true });
+    }
+  };
+
+  ...
+
+  if(this.state.interstitialReady) {
+    AdMobInterstitial.showAd()
+  }
+
+  ...
+```
+
+You must call `AdMobInterstitial.setAdUnitID()` and `AdMobInterstitial.requestAd()` before `AdMobInterstitial.showAd()`, but the event listeners are optionals.
+
+### Reference
+
+* `AdMobInterstitial.setAdUnitID(<String>)`
+
+Receives the id of you Ad on *String* format. Must be called before anything, but take care, it is a *async* function, so you must use the *await* or *.then()* syntax.
+
+* `AdMobInterstitial.requestAd()`
+
+Prepares the next Ad to be showed. It's an async function that resolves with true if everything is ok, or, reject if something is not working.
+
+* `AdMobInterstitial.setInterstitialOpenedListener(<function>)`
+
+Calls the function provided whenever the Ad is opened.
+
+* `AdMobInterstitial.setInterstitialClosedListener(<function>)`
+
+Calls the function provided whenever the Ad is closed.
+
+* `AdMobInterstitial.setInterstitialClickedListener(<function>)`
+
+Calls the function provided whenever the Ad is clicked.
+
+**Note:** The functions provided to the event listeners will receive a object with only one attribute: the id of the unit Ad.
+
+```Json
+{
+  "id": "<YOUR-AD-APPLICATION-CODE>"
+}
+```
