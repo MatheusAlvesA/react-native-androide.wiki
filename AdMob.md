@@ -82,3 +82,13 @@ You can set some callback functions that will be called when an event happens. T
 | onFailedToLoad | Called when the Ad fails to load |
 
 **Note:** Only `onFailedToLoad` receives a  parameter on the call, the  parameter is a message that describe the error.
+
+# Interstitial Ad
+
+The Interstitial Ad is a screen that cover the original one of you application showing a Ad, but can be closed easily by the User, thereby returning to you App.
+
+To use a Interstitial Ad import the module:
+
+```Javascript
+import { AdMobInterstitial } from "react-native-androide";
+```
