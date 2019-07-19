@@ -71,4 +71,14 @@ There are 6 different sizes of banners that you can choose. To choose a size put
 
 ### Event Listeners
 
-To Do
+You can set some callback functions that will be called when an event happens. The list of event listeners is:
+
+| Prop | Description |
+| ---- | ----------- |
+| onLoad | Called when the Ad loads |
+| onClick | Called when the User touches the Ad, unfortunately no all the banner triggers this callback, onOpen is recommended |
+| onOpen | Called when the user open the Ad |
+| onClose | Called when the user closes the Ad |
+| onFailedToLoad | Called when the Ad fails to load |
+
+**Note:** Only `onFailedToLoad` receives a  parameter on the call, the  parameter is a message that describe the error.
