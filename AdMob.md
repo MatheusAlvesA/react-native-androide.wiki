@@ -104,13 +104,16 @@ import { AdMobInterstitial } from "react-native-androide";
 
     // Setting the Event listeners
     AdMobInterstitial.setInterstitialOpenedListener(
-       info => console.log('The Insterstitial Ad was opened, id:'+info.id)
+       info => {
+                 console.log('The Insterstitial Ad was opened, id:'+info.id);
+                 this.setState({ interstitialReady: false}); // Ad was consumed
+               }
     );
     AdMobInterstitial.setInterstitialClosedListener(
        info => {
                  console.log('The Insterstitial Ad was closed, id:'+info.id);
-                 await AdMobInterstitial.requestAd(); // Preparing again
-       }
+                 await AdMobInterstitial.requestAd(); // Preparing the Ad again
+               }
     )
     AdMobInterstitial.setInterstitialClickedListener(
        info => console.log('The Insterstitial Ad was clicked, id:'+info.id)
@@ -137,11 +140,15 @@ You must call `AdMobInterstitial.setAdUnitID()` and `AdMobInterstitial.requestAd
 
 * `AdMobInterstitial.setAdUnitID(<String>)`
 
-Receives the id of you Ad on *String* format. Must be called before anything, but take care, it is a *async* function, so you must use the *await* or *.then()* syntax.
+Receives the id of you Ad on *String* format. Must be called before anything, but take care, it is a *async* function, so you must use the *await* or *.then()* syntax. You need to call this function **only one time**.
 
 * `AdMobInterstitial.requestAd()`
 
-Prepares the next Ad to be showed. It's an async function that resolves with true if everything is ok, or, reject if something is not working.
+Prepares the next Ad to be showed. It's an async function that resolves with true if everything is ok, or, reject if something is not working. This function **must be called again** every time the ad is displayed.
+
+* `AdMobInterstitial.showAd()`
+
+Show the Ad to the User. This function cannot be called before the promise from `requestAd()` is resolved.
 
 * `AdMobInterstitial.setInterstitialOpenedListener(<function>)`
 
