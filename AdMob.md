@@ -198,7 +198,7 @@ import { AdMobRewardedVideo } from "react-native-androide";
         this.setState({ rewardedVideoReady: true });
       }
     });
-    AdMobRewardedVideo.setRewardedListener(r =>
+    AdMobRewardedVideo.setRewardedListener(() =>
       // The user watched the entire video and needs to be rewarded
       this.setState({ rewardUser: true })
     );
