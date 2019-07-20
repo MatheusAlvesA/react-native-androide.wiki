@@ -186,7 +186,8 @@ import { AdMobRewardedVideo } from "react-native-androide";
     await AdMobRewardedVideo.setAdUnitID(
       "ca-app-pub-3940256099942544/5224354917" // Test ID
     );
-    // LISTENERS
+
+    // Seting some event listeners
     AdMobRewardedVideo.setOpenedListener(() => {
       // Ad Video consumed
       this.setState({ rewardedVideoReady: false });
@@ -202,7 +203,9 @@ import { AdMobRewardedVideo } from "react-native-androide";
       this.setState({ rewardUser: true })
     );
 
-    if (await AdMobRewardedVideo.requestAd()) { // Preparing video
+    
+// Preparing video
+    if (await AdMobRewardedVideo.requestAd()) {
       this.setState({ rewardedVideoReady: true });
     }
   };
@@ -241,10 +244,33 @@ Calls the function provided whenever the Ad is opened.
 
 Calls the function provided whenever the Ad is closed.
 
+* `AdMobRewardedVideo.setStartedListener(<function>)`
+
+Calls the function provided whenever the Ad Video starts.
+
+* `AdMobRewardedVideo.setCompletedListener(<function>)`
+
+Calls the function provided whenever the Ad Video ends.
+
+* `AdMobRewardedVideo.setRewardedListener(<function>)`
+
+Calls the function provided whenever the User watch the full Ad.
+
 **Note:** The functions provided to the event listeners will receive a object with only one attribute: the id of the unit Ad.
 
 ```Json
 {
   "id": "<YOUR-AD-APPLICATION-CODE>"
+}
+```
+
+**But**, the `setRewardedListener()` is a especial listener that receives not only the Ad *id* but also the *type* os reward and the *amount*. Example of data passed to the callback of `setRewardedListener()` is:
+
+
+```Json
+{
+  "id": "ca-app-pub-3940256099942544/5224354917",
+  "amount": 10,
+  "type": "coins"
 }
 ```
