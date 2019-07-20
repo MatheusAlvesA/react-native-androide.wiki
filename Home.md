@@ -1,6 +1,6 @@
 # The Library
 
-This library is dedicated to facilitate the life of the react android developers. With this library you will be closer of the Android Native API. You can show Toast; Play Sound; Play Video; Download Files; get status infos, like battery charge and a lot of others features.
+This library is dedicated to facilitate the lives of the react-native Android developers. With this library you will be closer of the Android Native API. You can show Toast; Play Sound; Play Video; Download Files; get status infos, like battery charge and a lot of others features.
 
 The library is in constant development, so, go to the [Issues](https://github.com/MatheusAlvesA/react-native-android/issues) if you see a bug or have a amazing idea to share.
 
