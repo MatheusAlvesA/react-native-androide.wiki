@@ -172,4 +172,79 @@ Calls the function provided whenever the Ad is clicked.
 
 # Rewarded Video
 
-## In development...
+The Rewarded video is a popular way to reward your users when they watch Ad videos. With the `AdMobRewardedVideo` module you can display Ad videos on a way very similar to the `AdMobInterstitial`.
+
+To use a Rewarded Video Ad import the module:
+
+```Javascript
+import { AdMobRewardedVideo } from "react-native-androide";
+```
+
+### Usage
+```Javascript
+  prepareRewardedVideo = async () => {
+    await AdMobRewardedVideo.setAdUnitID(
+      "ca-app-pub-3940256099942544/5224354917" // Test ID
+    );
+    // LISTENERS
+    AdMobRewardedVideo.setOpenedListener(() => {
+      // Ad Video consumed
+      this.setState({ rewardedVideoReady: false });
+    });
+    AdMobRewardedVideo.setClosedListener(async () => {
+      // Preparing a new video
+      if (await AdMobRewardedVideo.requestAd()) {
+        this.setState({ rewardedVideoReady: true });
+      }
+    });
+    AdMobRewardedVideo.setRewardedListener(r =>
+      // The user watched the entire video and needs to be rewarded
+      this.setState({ rewardUser: true })
+    );
+
+    if (await AdMobRewardedVideo.requestAd()) { // Preparing video
+      this.setState({ rewardedVideoReady: true });
+    }
+  };
+
+
+  ...
+
+  if(this.state.rewardedVideoReady) {
+    AdMobRewardedVideo.showAd()
+  }
+
+  ...
+```
+
+You must call `AdMobRewardedVideo.setAdUnitID()` and `AdMobRewardedVideo.requestAd()` before `AdMobRewardedVideo.showAd()`, but the event listeners are optionals.
+
+### Reference
+
+* `AdMobRewardedVideo.setAdUnitID(<String>)`
+
+Receives the id of you Ad on *String* format. Must be called before anything, but take care, it is a *async* function, so you must use the *await* or *.then()* syntax. You need to call this function **only one time**.
+
+* `AdMobRewardedVideo.requestAd()`
+
+Prepares the next Video to be showed. It's an async function that resolves with true if everything is ok, or, reject if something is not working. This function **must be called again** every time the ad is displayed.
+
+* `AdMobRewardedVideo.showAd()`
+
+Show the Video Ad to the User. This function cannot be called before the promise from `requestAd()` is resolved.
+
+* `AdMobRewardedVideo.setOpenedListener(<function>)`
+
+Calls the function provided whenever the Ad is opened.
+
+* `AdMobRewardedVideo.setClosedListener(<function>)`
+
+Calls the function provided whenever the Ad is closed.
+
+**Note:** The functions provided to the event listeners will receive a object with only one attribute: the id of the unit Ad.
+
+```Json
+{
+  "id": "<YOUR-AD-APPLICATION-CODE>"
+}
+```
