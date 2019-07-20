@@ -187,7 +187,7 @@ import { AdMobRewardedVideo } from "react-native-androide";
       "ca-app-pub-3940256099942544/5224354917" // Test ID
     );
 
-    // Seting some event listeners
+    // Setting some event listeners
     AdMobRewardedVideo.setOpenedListener(() => {
       // Ad Video consumed
       this.setState({ rewardedVideoReady: false });
@@ -264,7 +264,7 @@ Calls the function provided whenever the User watch the full Ad.
 }
 ```
 
-**But**, the `setRewardedListener()` is a especial listener that receives not only the Ad *id* but also the *type* os reward and the *amount*. Example of data passed to the callback of `setRewardedListener()` is:
+**But**, the `setRewardedListener()` is a especial listener that receives not only the Ad *id* but also the *type* of reward and the *amount*. A example of data passed to the callback of `setRewardedListener()` is:
 
 
 ```Json
