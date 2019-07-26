@@ -161,9 +161,9 @@ The promise can be rejected for some reasons(like file not exists, path invalid 
 
 ## Write File
 
-To write in a file you will call `FileSystem.read(path, data, append);`  
+To write in a file you will call `FileSystem.write(path, data, append);`  
 \<String\> _path_ is the full path to an **existing** file.  
-\<String\> _data_ is the full data **encoded in Base64**. 
+\<String\> _data_ is the full data **encoded in Base64**.  
 \<boolean\> _append_ (optional) It's if the data must be placed on the end of the file or not.
 
 Example:
