@@ -34,6 +34,7 @@ FileSystem.MusicDir; // The default path to the Music folder
 FileSystem.RingtoneDir; // The default path to the Ringtone folder
 FileSystem.DataAppDir; // The path to the installation folder of you App
 FileSystem.RootDir; // The path to the Root of the system
+FileSystem.ExternalFilesDir; // The path to the files directory in the external storage
 FileSystem.separator; // The separator charactere of the filesystem, aka "/"
 ```
 
