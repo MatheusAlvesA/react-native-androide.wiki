@@ -26,8 +26,8 @@ If this permission are not guaranteed the promises of all functions of this modu
 This module provide some paths to known folders of the android system. The paths can be accessed by the constants listed below:
 
 ```Javascript
-FileSystem.DownloadDir; // The default path to the Download folder
-FileSystem.DocumentsDir; // The default path to the Documents folder
+FileSystem.DownloadDir;  // The default path to the Download folder.
+FileSystem.DocumentsDir; // The default path to the Documents folder. Available only in Android 4.4(API 19) or newer
 FileSystem.DCIMDir; // The default path to the user camera images folder
 FileSystem.PictureDir; // The default path to the pictures that is available to the user
 FileSystem.MusicDir; // The default path to the Music folder
