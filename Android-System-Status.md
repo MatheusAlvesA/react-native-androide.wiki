@@ -130,3 +130,34 @@ try {
   // Possibly access denied because android.permission.ACCESS_WIFI_STATE is not present.
 }
 ```
+
+## Location
+
+The function ```AndroidSystemStatus.getLastKnownLocation()``` give you the latitude and longitude of the device. The location returned is the last known location of the device.
+
+**Important note:** This functions require a special permission: android.permission.ACCESS_FINE_LOCATION **or** android.permission.ACCESS_COARSE_LOCATION.  
+To grant the required permission, add this line:  
+```<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />```  
+**or**  
+```<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />```  
+to the Manifest File located in ```android\app\src\main\AndroidManifest.xml```. If this permission is not guaranteed all promises will be rejected.
+
+```javascript
+getLocation = async () => {
+  try {
+    const result = await AndroidSystemStatus.requestFineLocationPermission(); // or requestCoarseLocationPermission()
+    if (result) {
+      const location = await AndroidSystemStatus.getLastKnownLocation();
+      console.log(location);
+      /*
+        {
+          latitude: 33.7785656,
+          longitude: -84.4217025
+        }
+      */
+    }
+  } catch(error) {
+  // Possibly access denied because android.permission.ACCESS_WIFI_STATE is not present.
+  }
+};
+```
