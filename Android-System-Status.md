@@ -9,7 +9,7 @@ This module is designated to provide information about device status, like batte
 You will need to import the module from the library.
 
 ```javascript
-import { AndroidSystemStatus} from 'react-native-androide'
+import { AndroidSystemStatus } from 'react-native-androide'
 ```
 
 **Note:** All the functions of this module are async and return [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise). So you can use await to see de results or use _.then()_.
