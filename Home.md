@@ -11,7 +11,7 @@ On the side menu(or bellow), you can check the Docs of the features implemented 
 
 * [AdMob](https://github.com/MatheusAlvesA/react-native-androide/wiki/AdMob) - The most popular and easy way to monetise your applications.
 * [Toast](https://github.com/MatheusAlvesA/react-native-androide/wiki/Toast) - A simple and native feature to show alerts to Android users.
-* [AndroidSystemStatus](https://github.com/MatheusAlvesA/react-native-androide/wiki/Android-System-Status) - Give informations about battery, Connection, and more.
+* [AndroidSystemStatus](https://github.com/MatheusAlvesA/react-native-androide/wiki/Android-System-Status) - Give informations about Battery, Geolocation, Connection, and more.
 * [Vibrator](https://github.com/MatheusAlvesA/react-native-androide/wiki/Vibrator) - Allows you to perform vibration effects on devices.
 * [Sound](https://github.com/MatheusAlvesA/react-native-androide/wiki/Sound) - Play songs from app resources, local file or internet.
 * [KeepAwake](https://github.com/MatheusAlvesA/react-native-androide/wiki/KeepAwake) - Keep the screen or the CPU awake to you application.
